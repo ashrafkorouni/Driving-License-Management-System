@@ -38,7 +38,7 @@ namespace Driving_License_Management_System.Applications.Local_Driving_License
 
             lblRecordsCount.Text = dgvLocalDrivingLicenseApplications.Rows.Count.ToString();
 
-            if(dgvLocalDrivingLicenseApplications.Rows.Count != 0)
+            if (dgvLocalDrivingLicenseApplications.Rows.Count != 0)
             {
                 dgvLocalDrivingLicenseApplications.Columns[0].HeaderText = "L.D.L.AppID";
                 dgvLocalDrivingLicenseApplications.Columns[0].Width = 100;
@@ -71,7 +71,7 @@ namespace Driving_License_Management_System.Applications.Local_Driving_License
         {
             string filterColumnn = "";
 
-            switch(cbFilterBy.Text)
+            switch (cbFilterBy.Text)
             {
                 case "L.D.L.AppID":
                     filterColumnn = "LocalDrivingLicenseApplicationID";
@@ -95,7 +95,7 @@ namespace Driving_License_Management_System.Applications.Local_Driving_License
 
             }
 
-            if(txtFilterValue.Text.Trim() == "" || filterColumnn == "")
+            if (txtFilterValue.Text.Trim() == "" || filterColumnn == "")
             {
                 _dtAllLocalDrivingLicenseApplications.DefaultView.RowFilter = "";
                 lblRecordsCount.Text = dgvLocalDrivingLicenseApplications.Rows.Count.ToString();
@@ -115,7 +115,7 @@ namespace Driving_License_Management_System.Applications.Local_Driving_License
         {
             txtFilterValue.Visible = (cbFilterBy.Text != "None");
 
-            if(txtFilterValue.Visible)
+            if (txtFilterValue.Visible)
             {
                 txtFilterValue.Text = "";
                 txtFilterValue.Focus();
@@ -127,9 +127,9 @@ namespace Driving_License_Management_System.Applications.Local_Driving_License
 
         private void showApplicationDetailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmLocalDrivingLicenseApplicationInfo frm = 
+            frmLocalDrivingLicenseApplicationInfo frm =
                 new frmLocalDrivingLicenseApplicationInfo((int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value);
-            
+
             frm.ShowDialog();
 
             frmListLocalDrivingLicenseApplications_Load(null, null);
@@ -184,7 +184,7 @@ namespace Driving_License_Management_System.Applications.Local_Driving_License
 
             if (LocalDrivingLicenseApplication != null)
             {
-                if(LocalDrivingLicenseApplication.Cancel())
+                if (LocalDrivingLicenseApplication.Cancel())
                 {
                     MessageBox.Show("Application Cancelled Successfully.", "Cancelled", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
@@ -207,7 +207,7 @@ namespace Driving_License_Management_System.Applications.Local_Driving_License
         private void _ScheduleTest(clsTestType.enTestType TestTypeID)
         {
             int LocalDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
-            frmListTestAppointments frm  = new frmListTestAppointments(LocalDrivingLicenseApplicationID, TestTypeID);
+            frmListTestAppointments frm = new frmListTestAppointments(LocalDrivingLicenseApplicationID, TestTypeID);
             frm.ShowDialog();
 
             frmListLocalDrivingLicenseApplications_Load(null, null);
@@ -233,7 +233,7 @@ namespace Driving_License_Management_System.Applications.Local_Driving_License
         {
             int LocalDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
 
-            clsLocalDrivingLicenseApplication localDrivingLicenseApplication = 
+            clsLocalDrivingLicenseApplication localDrivingLicenseApplication =
                 clsLocalDrivingLicenseApplication.FindByLocalDrivingApplicenseID(LocalDrivingLicenseApplicationID);
 
             int TotalPassedTests = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[5].Value;
@@ -244,14 +244,14 @@ namespace Driving_License_Management_System.Applications.Local_Driving_License
 
             showLicenseToolStripMenuItem.Enabled = LicenseExists;
             editApplicationToolStripMenuItem.Enabled = !LicenseExists && localDrivingLicenseApplication.ApplicationStatus == clsApplication.enApplicationStatus.New;
-            
+
 
             //We only allow cancel incase the application status is new not complete or Cancelled.
             cancelApplicationToolStripMenuItem.Enabled =
                 (localDrivingLicenseApplication.ApplicationStatus == clsApplication.enApplicationStatus.New);
 
             //We only allow delete incase the application status is new not complete or Cancelled.
-            deleteApplicationToolStripMenuItem.Enabled = 
+            deleteApplicationToolStripMenuItem.Enabled =
                 (localDrivingLicenseApplication.ApplicationStatus == clsApplication.enApplicationStatus.New);
 
             //Enable Disable Schedule menue and it's sub menue
@@ -261,7 +261,7 @@ namespace Driving_License_Management_System.Applications.Local_Driving_License
 
             ScheduleTestMenu.Enabled = (!PassedVisionTest || !PassedWrittenTest || !PassedStreetTest) &&
                 (localDrivingLicenseApplication.ApplicationStatus == clsApplication.enApplicationStatus.New);
-             
+
 
             if (ScheduleTestMenu.Enabled)
             {
@@ -272,7 +272,7 @@ namespace Driving_License_Management_System.Applications.Local_Driving_License
                 scheduleWrittenTestToolStripMenuItem.Enabled = PassedVisionTest && !PassedWrittenTest;
 
                 //To Allow Schdule steet test, Person must pass the vision * written tests, and must not passed Street test before.
-                scheduleStreetTestToolStripMenuItem.Enabled = PassedVisionTest && PassedWrittenTest && !PassedStreetTest; 
+                scheduleStreetTestToolStripMenuItem.Enabled = PassedVisionTest && PassedWrittenTest && !PassedStreetTest;
             }
         }
 
@@ -283,6 +283,26 @@ namespace Driving_License_Management_System.Applications.Local_Driving_License
             frm.ShowDialog();
 
             frmListLocalDrivingLicenseApplications_Load(null, null);
+
+        }
+
+        private void showLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int LocalDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
+
+            int LicenseID = clsLocalDrivingLicenseApplication.FindByLocalDrivingApplicenseID(
+                LocalDrivingLicenseApplicationID).GetActiveLicenseID();
+
+            if (LicenseID != -1)
+            {
+                frmShowLicenseInfo frm = new frmShowLicenseInfo(LicenseID);
+                frm.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("No License Found!", "No License", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
         }
     }
