@@ -244,7 +244,7 @@ namespace Driving_License_Management_System.Applications.Local_Driving_License
 
             showLicenseToolStripMenuItem.Enabled = LicenseExists;
             editApplicationToolStripMenuItem.Enabled = !LicenseExists && localDrivingLicenseApplication.ApplicationStatus == clsApplication.enApplicationStatus.New;
-            ScheduleTestMenu.Enabled = !LicenseExists;
+            
 
             //We only allow cancel incase the application status is new not complete or Cancelled.
             cancelApplicationToolStripMenuItem.Enabled =
