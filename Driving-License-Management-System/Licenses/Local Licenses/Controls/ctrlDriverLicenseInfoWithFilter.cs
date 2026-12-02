@@ -61,7 +61,7 @@ namespace Driving_License_Management_System.Licenses.Local_Licenses.Controls
             if (OnLicenseSelected != null && FilterEnabled)
             {
                 // Raise the event with a parameter.
-                OnLicenseSelected(LicenseID);
+                OnLicenseSelected(_LicenseID);
             }
 
 

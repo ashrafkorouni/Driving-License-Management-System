@@ -170,6 +170,11 @@ namespace DVLD_Business
             return clsLicenseData.GetDriverLicenses(DriverID);
         }
 
+        public Boolean IsLicenseExpired()
+        {
+            return (this.ExpirationDate < DateTime.Now);
+        }
+
         public static string GetIssueReasonText(enIssueReason IssueReason)
         {
 
@@ -247,12 +252,12 @@ namespace DVLD_Business
 
             Application.ApplicantPersonID = this.DriverInfo.PersonID;
             Application.ApplicationDate = DateTime.Now;
-           
+
             Application.ApplicationTypeID = (issueReason == enIssueReason.DamagedReplacement) ?
                 (int)clsApplication.enApplicationType.ReplaceDamagedDrivingLicense :
                 (int)clsApplication.enApplicationType.ReplaceLostDrivingLicense;
-           
-            Application.ApplicationStatus = clsApplication.enApplicationStatus.Completed;            
+
+            Application.ApplicationStatus = clsApplication.enApplicationStatus.Completed;
             Application.CreatedByUserID = CreatedByUserID;
             Application.LastStatusDate = DateTime.Now;
             Application.PaidFees = clsApplicationType.Find(Application.ApplicationTypeID).Fees;
