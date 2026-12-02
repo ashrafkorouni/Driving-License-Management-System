@@ -1,6 +1,7 @@
 ﻿using Driving_License_Management_System.Applications;
 using Driving_License_Management_System.Applications.Local_Driving_License;
 using Driving_License_Management_System.Applications.Renew_Local_License;
+using Driving_License_Management_System.Applications.ReplaceLostOrDamagedLicense;
 using Driving_License_Management_System.GlobelClasses;
 using Driving_License_Management_System.Login;
 using Driving_License_Management_System.Tests.Test_Types;
@@ -98,6 +99,12 @@ namespace Driving_License_Management_System
             frmRenewLocalDrivingLicenseApplication frm = new frmRenewLocalDrivingLicenseApplication();
             frm.ShowDialog();
            
+        }
+
+        private void replacmentToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmReplaceLostOrDamagedLicenseApplication frm = new frmReplaceLostOrDamagedLicenseApplication();
+            frm.ShowDialog();
         }
     }
 }
