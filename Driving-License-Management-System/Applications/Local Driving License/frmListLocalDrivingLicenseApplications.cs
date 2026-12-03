@@ -1,4 +1,5 @@
-﻿using Driving_License_Management_System.Licenses.Local_Licenses;
+﻿using Driving_License_Management_System.Licenses;
+using Driving_License_Management_System.Licenses.Local_Licenses;
 using Driving_License_Management_System.Tests;
 using DVLD_Business;
 using System;
@@ -304,6 +305,15 @@ namespace Driving_License_Management_System.Applications.Local_Driving_License
                 return;
             }
 
+        }
+
+        private void showToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int LocalDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
+            clsLocalDrivingLicenseApplication localDrivingLicenseApplication = clsLocalDrivingLicenseApplication.FindByLocalDrivingApplicenseID(LocalDrivingLicenseApplicationID);
+
+            frmShowPersonLicenseHistory frm = new frmShowPersonLicenseHistory(localDrivingLicenseApplication.ApplicantPersonID);
+            frm.ShowDialog();
         }
     }
 }

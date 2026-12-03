@@ -1,4 +1,5 @@
-﻿using Driving_License_Management_System.People;
+﻿using Driving_License_Management_System.Licenses;
+using Driving_License_Management_System.People;
 using DVLD_Business;
 using System;
 using System.Collections.Generic;
@@ -141,7 +142,10 @@ namespace Driving_License_Management_System.Drivers
 
         private void showPersonLicenseHistoryToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Not implemented yet.");
+            int PersonID = (int)dgvDrivers.CurrentRow.Cells[1].Value;
+
+            frmShowPersonLicenseHistory frm = new frmShowPersonLicenseHistory(PersonID);
+            frm.ShowDialog();
         }
     }
 }
