@@ -43,6 +43,7 @@
             this.toolStripMenuItem2 = new System.Windows.Forms.ToolStripSeparator();
             this.detainToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.detainLicenseToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.reToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem4 = new System.Windows.Forms.ToolStripSeparator();
             this.manageApplicationTypesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.manageTestTypesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -194,7 +195,8 @@
             // detainToolStripMenuItem
             // 
             this.detainToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.detainLicenseToolStripMenuItem});
+            this.detainLicenseToolStripMenuItem,
+            this.reToolStripMenuItem});
             this.detainToolStripMenuItem.Image = global::Driving_License_Management_System.Properties.Resources.icons8_license_64__1_;
             this.detainToolStripMenuItem.Name = "detainToolStripMenuItem";
             this.detainToolStripMenuItem.Size = new System.Drawing.Size(271, 54);
@@ -204,9 +206,17 @@
             // 
             this.detainLicenseToolStripMenuItem.Image = global::Driving_License_Management_System.Properties.Resources.Detain_32;
             this.detainLicenseToolStripMenuItem.Name = "detainLicenseToolStripMenuItem";
-            this.detainLicenseToolStripMenuItem.Size = new System.Drawing.Size(212, 54);
+            this.detainLicenseToolStripMenuItem.Size = new System.Drawing.Size(263, 54);
             this.detainLicenseToolStripMenuItem.Text = "Detain License";
             this.detainLicenseToolStripMenuItem.Click += new System.EventHandler(this.detainLicenseToolStripMenuItem_Click);
+            // 
+            // reToolStripMenuItem
+            // 
+            this.reToolStripMenuItem.Image = global::Driving_License_Management_System.Properties.Resources.Release_Detained_License_32;
+            this.reToolStripMenuItem.Name = "reToolStripMenuItem";
+            this.reToolStripMenuItem.Size = new System.Drawing.Size(263, 54);
+            this.reToolStripMenuItem.Text = "Release Detained License";
+            this.reToolStripMenuItem.Click += new System.EventHandler(this.reToolStripMenuItem_Click);
             // 
             // toolStripMenuItem4
             // 
@@ -362,6 +372,7 @@
         private System.Windows.Forms.ToolStripMenuItem retakeTestToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem replacmentToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem detainLicenseToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem reToolStripMenuItem;
     }
 }
 

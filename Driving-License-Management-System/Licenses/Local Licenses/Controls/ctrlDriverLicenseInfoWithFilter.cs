@@ -57,13 +57,14 @@ namespace Driving_License_Management_System.Licenses.Local_Licenses.Controls
 
             txtLicenseID.Text = LicenseID.ToString();
             ctrlDriverLicenseInfo1.LoadInfo(LicenseID);
-            _LicenseID = ctrlDriverLicenseInfo1.LicenseID;
+
+            _LicenseID = ctrlDriverLicenseInfo1.SelectedLicenseInfo != null
+                ? ctrlDriverLicenseInfo1.LicenseID : -1;
+
             if (OnLicenseSelected != null && FilterEnabled)
             {
-                // Raise the event with a parameter.
                 OnLicenseSelected(_LicenseID);
             }
-
 
         }
 
