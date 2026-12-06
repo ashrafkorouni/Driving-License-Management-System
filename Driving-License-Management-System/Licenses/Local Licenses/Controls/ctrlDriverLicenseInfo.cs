@@ -100,7 +100,7 @@ namespace Driving_License_Management_System.Licenses.Controls
             lblDateOfBirth.Text = clsFormat.DateToShort(_License.DriverInfo.PersonInfo.DateOfBirth);
             lblDriverID.Text = _License.DriverID.ToString();
             lblExpirationDate.Text = clsFormat.DateToShort(_License.ExpirationDate);
-            lblIsDetained.Text = "Not Implemented Yet";
+            lblIsDetained.Text = _License.IsDetained ? "Yes" : "No";
 
             _LoadPersonImage();
         }

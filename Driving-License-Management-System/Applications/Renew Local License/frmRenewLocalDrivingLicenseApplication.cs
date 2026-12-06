@@ -1,4 +1,5 @@
 ﻿using Driving_License_Management_System.GlobelClasses;
+using Driving_License_Management_System.Licenses;
 using Driving_License_Management_System.Licenses.Local_Licenses;
 using DVLD_Business;
 using System;
@@ -27,6 +28,7 @@ namespace Driving_License_Management_System.Applications.Renew_Local_License
         {
             ctrlDriverLicenseInfoWithFilter1.txtLicenseIDFocus();
 
+            llShowLicenseHistory.Enabled = false;
             lblApplicationDate.Text = clsFormat.DateToShort(DateTime.Now);
             lblIssueDate.Text = lblApplicationDate.Text;
 
@@ -122,7 +124,8 @@ namespace Driving_License_Management_System.Applications.Renew_Local_License
 
         private void llShowLicenseHistory_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            MessageBox.Show("Not Implemented Yest", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            frmShowPersonLicenseHistory frm = new frmShowPersonLicenseHistory(ctrlDriverLicenseInfoWithFilter1.SelectedLicenseInfo.DriverInfo.PersonID);
+            frm.ShowDialog();
         }
 
         private void btnClose_Click(object sender, EventArgs e)

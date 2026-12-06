@@ -81,7 +81,7 @@ namespace Driving_License_Management_System.Licenses.Local_Licenses.Controls
         {
             if (string.IsNullOrWhiteSpace(txtLicenseID.Text))
             {
-                e.Cancel = true;
+                //e.Cancel = true;
                 errorProvider1.SetError(txtLicenseID, "This field is required!");
             }
             else

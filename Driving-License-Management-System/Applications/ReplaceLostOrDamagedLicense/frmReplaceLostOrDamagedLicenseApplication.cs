@@ -1,4 +1,5 @@
 ﻿using Driving_License_Management_System.GlobelClasses;
+using Driving_License_Management_System.Licenses;
 using Driving_License_Management_System.Licenses.Local_Licenses;
 using DVLD_Business;
 using System;
@@ -141,6 +142,12 @@ namespace Driving_License_Management_System.Applications.ReplaceLostOrDamagedLic
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void llShowLicenseHistory_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            frmShowPersonLicenseHistory frm = new frmShowPersonLicenseHistory(ctrlDriverLicenseInfoWithFilter1.SelectedLicenseInfo.DriverInfo.PersonID);
+            frm.ShowDialog();
         }
     }
 }

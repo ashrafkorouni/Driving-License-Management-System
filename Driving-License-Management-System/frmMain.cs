@@ -4,6 +4,7 @@ using Driving_License_Management_System.Applications.Renew_Local_License;
 using Driving_License_Management_System.Applications.ReplaceLostOrDamagedLicense;
 using Driving_License_Management_System.Drivers;
 using Driving_License_Management_System.GlobelClasses;
+using Driving_License_Management_System.Licenses.Detain_License;
 using Driving_License_Management_System.Login;
 using Driving_License_Management_System.Tests.Test_Types;
 using Driving_License_Management_System.Users;
@@ -111,6 +112,12 @@ namespace Driving_License_Management_System
         private void driversToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmListDrivers frm = new frmListDrivers();
+            frm.ShowDialog();
+        }
+
+        private void detainLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmDetainLicenseApplication frm = new frmDetainLicenseApplication();
             frm.ShowDialog();
         }
     }
