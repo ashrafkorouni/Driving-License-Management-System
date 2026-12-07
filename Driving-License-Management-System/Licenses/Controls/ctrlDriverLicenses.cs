@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Driving_License_Management_System;
+using Driving_License_Management_System.Licenses.International_Licenses;
 
 namespace Driving_License_Management_System.Licenses.Controls
 {
@@ -138,7 +139,9 @@ namespace Driving_License_Management_System.Licenses.Controls
 
         private void InternationalLicenseHistorytoolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            int InternationalLicenseID = (int)dgvInternationalLicensesHistory.CurrentRow.Cells[0].Value;
+            frmShowInternationalLicenseInfo frm = new frmShowInternationalLicenseInfo(InternationalLicenseID);
+            frm.ShowDialog();
         }
     }
 }

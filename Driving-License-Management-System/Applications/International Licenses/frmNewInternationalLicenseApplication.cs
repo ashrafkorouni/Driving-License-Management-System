@@ -1,5 +1,6 @@
 ﻿using Driving_License_Management_System.GlobelClasses;
 using Driving_License_Management_System.Licenses;
+using Driving_License_Management_System.Licenses.International_Licenses;
 using DVLD_Business;
 using System;
 using System.Collections.Generic;
@@ -131,10 +132,9 @@ namespace Driving_License_Management_System.Applications.International_Licenses
 
         private void llShowLicenseInfo_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            MessageBox.Show("Not Implemented Yet");
-            //frmShowInternationalLicenseInfo frm =
-            //  new frmShowInternationalLicenseInfo(_InternationalLicenseID);
-            //frm.ShowDialog();
+            frmShowInternationalLicenseInfo frm =
+              new frmShowInternationalLicenseInfo(_InternationalLicenseID);
+            frm.ShowDialog();
         }
 
         private void frmNewInternationalLicenseApplication_Activated(object sender, EventArgs e)
