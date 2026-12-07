@@ -1,4 +1,5 @@
 ﻿using Driving_License_Management_System.Applications;
+using Driving_License_Management_System.Applications.International_Licenses;
 using Driving_License_Management_System.Applications.Local_Driving_License;
 using Driving_License_Management_System.Applications.Renew_Local_License;
 using Driving_License_Management_System.Applications.ReplaceLostOrDamagedLicense;
@@ -131,6 +132,18 @@ namespace Driving_License_Management_System
         private void manageDetainedLicenseToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmListDetainedLicenses frm = new frmListDetainedLicenses();
+            frm.ShowDialog();
+        }
+
+        private void releaseDetainedDrivingLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmReleaseDetainedLicenseApplication frm = new frmReleaseDetainedLicenseApplication();
+            frm.ShowDialog();
+        }
+
+        private void internationalLicenseToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmNewInternationalLicenseApplication frm = new frmNewInternationalLicenseApplication();
             frm.ShowDialog();
         }
     }
